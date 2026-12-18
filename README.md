@@ -1,91 +1,207 @@
 <div align="center">
-  <img src="assets/pios-logo.png" alt="PIOS logo" width="220" />
-  <h1>PIOS — A Learning Adventure</h1>
-  <p><strong>An educational mobile experience where children learn through missions, discovery and play.</strong></p>
-  <p>Private product preview · Brazilian EdTech project</p>
+
+# PIOS — Kingdom of Doors
+
+### Unlocking knowledge, one door at a time.
+
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-powered-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Tests](https://img.shields.io/badge/tests-Vitest-6E9F18?logo=vitest&logoColor=white)](https://vitest.dev/)
+[![Status](https://img.shields.io/badge/status-active%20development-F97316)](#project-status)
+[![License](https://img.shields.io/badge/license-proprietary-red)](LICENSE)
+
+**A public, self-contained technical demonstration of a private educational product.**
+
 </div>
 
----
+## Project Overview
 
-## The idea
+PIOS is a gamified educational experience for children ages 5–12. It frames learning as an adventure across themed realms, where missions, practice and visible progress help turn study into exploration.
 
-PIOS turns everyday learning into an adventure. Children explore a visual world, complete subject-based missions, discover a personal learning class and build progress over time.
+This repository is an independently implemented portfolio demo. It demonstrates selected engineering practices and a small fictional learning flow without exposing the private application, production services, original educational catalog or proprietary progression logic.
 
-The product is being designed to make practice feel meaningful and motivating while giving families and educators a clearer view of each child's journey.
+## The Problem
 
-> The application source code, backend implementation and product logic are private. This repository is a visual product showcase only.
+Children need learning experiences that are clear, motivating and appropriate for their stage of development. Traditional practice can feel disconnected from a child's sense of curiosity, while families and education professionals need better ways to understand learning journeys.
 
-## What is already represented in the product
+## Our Solution
 
-- A guided onboarding and child-friendly profile setup
-- A class-discovery journey based on the child's choices
-- A world map organized into themed learning areas
-- Daily missions and subject-based practice
-- Fast, interactive question formats and gameplay moments
-- Progress, Flow, ranks and achievement feedback
-- Experiences planned for students, families, teachers and schools
+PIOS connects educational practice to a narrative world. Learners enter themed “doors,” complete challenges and receive immediate feedback. The full private product expands this concept through multiple learning areas, missions, progression and dedicated experiences for its intended audiences.
 
-## Product experience
+## Educational Impact
 
-### A world built around progress
+The product direction focuses on engagement, feedback and age-appropriate practice. This public repository does **not** claim measured learning outcomes: formal educational validation and impact measurement remain future work.
 
-Children move through themed gates and islands, seeing their learning progress as a world that grows with them.
+## Key Features
 
-<p align="center">
-  <img src="assets/screens/02-learning-world.png" alt="PIOS learning world screen" width="360" />
-</p>
+| Area | Private product | Public demo | Planned / evolving |
+|---|:---:|:---:|:---:|
+| Guided onboarding and child profiles | Implemented | — | Evolving |
+| Themed learning map | Implemented | Visual concept | Evolving |
+| Local mathematics challenge | Broader formats implemented | Implemented | — |
+| Immediate answer feedback | Implemented | Implemented | — |
+| Demonstration score and progress | Proprietary system private | Simplified | — |
+| Daily missions and rankings | Implemented | Documented only | Evolving |
+| Family, teacher and school experiences | Partial flows represented | — | Evolving |
 
-### Missions that give practice a purpose
+## Technical Highlights
 
-Learning activities are presented as missions, with clear goals and visible rewards.
+- Strict TypeScript domain model with runtime validation
+- Pure, independently testable scoring and progress functions
+- Local immutable fixture data; no private API or database dependency
+- Explicit UI states for welcome, challenge, feedback and completion
+- React error boundary and defensive input validation
+- Responsive layout, keyboard focus indicators and reduced-motion support
+- Reproducible build and test commands
+- CI workflow for type checking, production build and automated tests
 
-<p align="center">
-  <img src="assets/screens/03-missions.png" alt="PIOS missions screen" width="360" />
-</p>
+## Technology Stack
 
-### Learning through play
+### Public demonstration
 
-Gameplay moments combine curriculum practice with immediate visual feedback and a strong sense of challenge.
+- React 19
+- TypeScript in strict mode
+- Vite
+- Vitest
+- Lucide React
+- Semantic HTML and responsive CSS
 
-<p align="center">
-  <img src="assets/screens/04-gameplay.png" alt="PIOS gameplay screen" width="360" />
-</p>
+### Private product — high-level only
 
-### A personalized identity
+The private application uses TypeScript, React Native, Expo, Expo Router, React Native Reanimated, Supabase and a component-based design system. Architecture and service details are intentionally limited in this public repository.
 
-The class-discovery experience helps each child find a role in the PIOS world, connecting strengths and learning areas to a memorable identity.
+## High-Level Architecture
 
-<p align="center">
-  <img src="assets/screens/05-class-discovery.png" alt="PIOS class discovery journey" width="100%" />
-</p>
+```mermaid
+flowchart LR
+    U[Browser user] --> UI[React presentation layer]
+    UI --> S[Demo state orchestration]
+    S --> D[Pure domain functions]
+    S --> F[Validated local fixtures]
+    D --> R[Answer result and progress]
+    R --> UI
 
-### Progress and recognition
+    P[(Private APIs and database)]:::private
+    P -. intentionally isolated .- S
 
-Profiles and ranks make growth visible without losing the playful tone of the experience.
+    classDef private fill:#2a2030,stroke:#f97316,color:#fff;
+```
 
-<p align="center">
-  <img src="assets/screens/06-profile.png" alt="PIOS student profile" width="360" />
-  &nbsp;&nbsp;
-  <img src="assets/screens/07-ranks.png" alt="PIOS ranks screen" width="360" />
-</p>
+More detail is available in [docs/architecture/overview.md](docs/architecture/overview.md).
 
-## Current stage
+## Screenshots
 
-PIOS is under active product development. The current work includes the mobile experience, educational content structure, progression systems, authentication flows and supporting experiences for families and education professionals.
+The repository currently includes visual product references in [`assets/screens`](assets/screens). These are product-direction materials, not evidence that every represented workflow is available in this public demo.
 
-The screens shown here represent the product direction and may evolve as design, validation and development continue.
+## Live Demo
 
-## Technology overview
+A hosted demo is not currently published. Run the demo locally using the steps below.
 
-The private application is being developed as a cross-platform mobile product using a modern React Native and Expo foundation, supported by cloud services. Technical architecture, source code, credentials and database details are intentionally not included here.
+## Getting Started
 
-## Conversation and partnership
+Requirements:
 
-This public preview was created for product conversations with potential partners and organizations. A guided demo, roadmap discussion or deeper technical conversation can be arranged privately.
+- Node.js 20 or newer
+- npm 10 or newer
 
-## Intellectual property
+## Installation
 
-Copyright © 2026 PIOS. All rights reserved.
+```bash
+git clone https://github.com/paulofleall-ux/pios-showcase.git
+cd pios-showcase
+npm ci
+```
 
-The name, visual identity, product concepts, screens, illustrations and other materials in this repository are provided for evaluation purposes only. Their publication does not grant permission to copy, modify, redistribute, commercialize or create derivative works. See [NOTICE.md](NOTICE.md).
+No environment variables or private credentials are required.
 
+## Running the Demo
+
+```bash
+npm run dev
+```
+
+Open the local address shown by Vite, normally `http://localhost:5173`.
+
+For a production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Testing
+
+```bash
+npm test
+```
+
+The automated suite covers correct and incorrect answers, invalid input, challenge validation and progress calculation.
+
+## Project Structure
+
+```text
+pios-showcase/
+├── .github/workflows/     # Continuous integration
+├── docs/architecture/     # Public architecture decisions
+├── src/
+│   ├── components/        # Cross-cutting UI protection
+│   ├── data/              # Fictional, validated local fixtures
+│   ├── domain/            # Pure rules and automated tests
+│   ├── test/              # Test environment setup
+│   ├── App.tsx            # Demo flow and state orchestration
+│   └── styles.css         # Responsive visual system
+├── SECURITY.md
+├── ROADMAP.md
+└── LICENSE                # Proprietary notice
+```
+
+## Engineering Challenges
+
+### Demonstrating real engineering without publishing the product
+
+The central challenge was to preserve technical credibility while protecting intellectual property. The demo uses a clean-room-style implementation: fictional content, local data, simplified scoring and no direct imports from the private application.
+
+### Keeping state transitions predictable
+
+The demo separates pure answer evaluation from React rendering. This makes scoring deterministic, validates inputs at the boundary and allows the important rules to be tested without a browser.
+
+### Remaining useful without infrastructure
+
+The experience runs with no account, backend, database or environment variables. This improves reproducibility for reviewers and prevents accidental access to private systems.
+
+## Technical Decisions
+
+- **Web-first public demo:** reduces evaluator setup while the production product remains mobile-first.
+- **Local fixtures:** eliminate private-service dependencies and personal-data risk.
+- **Pure domain functions:** make behavior explicit and testable.
+- **No open-source license:** the project is proprietary; third-party dependencies retain their own licenses.
+- **No analytics:** the public demo collects no user or child data.
+
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md). Public-demo priorities include additional component tests, accessibility review, automated dependency auditing and an approved deployment path.
+
+## AI-Assisted Development
+
+AI-assisted tools have been used as part of the development workflow for analysis, implementation support and documentation. Technical decisions, product direction, review and responsibility remain with the developer. No claim is made that generated output is correct without human validation; builds, tests and security checks are used as verification gates.
+
+## About the Developer
+
+**Paulo Fernando Leal** is an IT Manager, Software Developer and founder of PIOS, based in Brazil, with more than 20 years of experience in Information Technology.
+
+His professional background includes IT management, software development, artificial intelligence, process automation, database management, IT infrastructure, systems integration, information security and technology project management. PIOS reflects hands-on product development combined with technical leadership and the practical application of modern software and AI-assisted workflows.
+
+- GitHub: [@paulofleall-ux](https://github.com/paulofleall-ux)
+
+## Intellectual Property
+
+Copyright © 2026 Paulo Fernando Leal. All Rights Reserved.
+
+PIOS — Kingdom of Doors is a proprietary educational technology project. This repository contains a limited technical demonstration intended for portfolio presentation and technical evaluation. The full application, proprietary business logic, original educational content and commercial resources remain private.
+
+See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md). Third-party packages remain governed by their respective licenses.
+
+## Project Status
+
+**Active development.** The public demo is a limited, independently runnable subset. The private application and its product direction continue to evolve. Screens and documentation may represent work in progress and should not be interpreted as production-readiness claims.
