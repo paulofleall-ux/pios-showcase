@@ -102,7 +102,7 @@ A hosted demo is not currently published. Run the demo locally using the steps b
 
 Requirements:
 
-- Node.js 20 or newer
+- Node.js 26 LTS or newer
 - npm 10 or newer
 
 ## Installation
