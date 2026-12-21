@@ -30,8 +30,20 @@ describe('challenge domain', () => {
     expect(() => validateChallenge({ ...challenge, correctOptionId: 'unknown' })).toThrow('include the correct answer');
   });
 
+  it('requires an id, prompt, and exactly four options', () => {
+    expect(() => validateChallenge({ ...challenge, id: '' })).toThrow('id and prompt are required');
+    expect(() => validateChallenge({ ...challenge, options: challenge.options.slice(0, 3) })).toThrow(
+      'must contain 4 options',
+    );
+  });
+
   it('calculates and clamps progress', () => {
     expect(calculateProgress(1, 3)).toBe(33);
     expect(calculateProgress(5, 3)).toBe(100);
+  });
+
+  it('rejects invalid progress values', () => {
+    expect(() => calculateProgress(1, 0)).toThrow('positive total');
+    expect(() => calculateProgress(0.5, 3)).toThrow('integer values');
   });
 });
