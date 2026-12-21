@@ -54,7 +54,7 @@ The product direction focuses on engagement, feedback and age-appropriate practi
 - React error boundary and defensive input validation
 - Responsive layout, keyboard focus indicators and reduced-motion support
 - Reproducible build and test commands
-- CI workflow for type checking, production build and automated tests
+- CI workflow for type checking, production build, automated tests and coverage thresholds
 
 ## Technology Stack
 
@@ -136,7 +136,13 @@ npm run preview
 npm test
 ```
 
-The automated suite covers correct and incorrect answers, invalid input, challenge validation and progress calculation.
+To run the coverage gate locally:
+
+```bash
+npm run test:coverage
+```
+
+The automated suite covers the complete learning journey, correct and incorrect feedback, scoring, restart and exit behavior, error fallback, invalid input, challenge validation and progress calculation. CI requires at least 80% line, function and statement coverage, plus 75% branch coverage.
 
 ## Project Structure
 
@@ -180,7 +186,7 @@ The experience runs with no account, backend, database or environment variables.
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md). Public-demo priorities include additional component tests, accessibility review, automated dependency auditing and an approved deployment path.
+See [ROADMAP.md](ROADMAP.md). Public-demo priorities include accessibility review, automated dependency auditing and an approved deployment path.
 
 ## AI-Assisted Development
 

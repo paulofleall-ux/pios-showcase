@@ -8,11 +8,11 @@ This roadmap applies only to the public technical demonstration. It does not dis
 - Fictional local mathematics challenges
 - Runtime validation and deterministic scoring
 - Responsive, keyboard-accessible interaction
-- Unit tests and continuous integration
+- Domain and component interaction tests
+- Enforced coverage thresholds and continuous integration
 
 ## Next
 
-- Component-level interaction tests
 - Formal accessibility review against WCAG guidance
 - Approved low-resolution visual assets created specifically for the demo
 - Automated dependency and secret scanning

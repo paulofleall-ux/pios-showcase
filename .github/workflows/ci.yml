@@ -29,5 +29,8 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: Verify test coverage
+        run: npm run test:coverage
+
       - name: Build production bundle
         run: npm run build
