@@ -69,6 +69,7 @@ export function App() {
               <button className="primary-button" onClick={startDemo}>
                 Enter the demo <ArrowRight size={19} />
               </button>
+              <a className="text-link" href="./prototype/index.html" lang="pt-BR">Protótipo em português</a>
               <a className="text-link" href="#demo-details">Engineering notes</a>
               <a className="text-link" href={repository}>GitHub ↗</a>
             </div>

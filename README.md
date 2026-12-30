@@ -96,6 +96,8 @@ The repository currently includes visual product references in [`assets/screens`
 
 ## Live Demo
 
+[Explore the Portuguese mobile prototype](https://paulofleall-ux.github.io/pios-showcase/prototype/index.html). Tap the opening screen, enter the Stone Door and solve the multiplication challenge. This interactive walkthrough uses screenshots and a scripted sequence. The English demo runs the scoring engine in React.
+
 [Try the Stone Door on GitHub Pages](https://paulofleall-ux.github.io/pios-showcase/). Answer one question incorrectly and watch the progress bar advance while the score stays the same. The [interaction tests](src/App.test.tsx) cover that distinction and repeated taps.
 
 ## Getting Started
