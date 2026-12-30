@@ -13,6 +13,21 @@ function answerAndContinue(answer: RegExp) {
 }
 
 describe('Stone Door interaction flow', () => {
+  it('counts an answer once and separates completion from points', () => {
+    enterDemo();
+    const choice = screen.getByRole('button', { name: /24/ });
+    fireEvent.click(choice);
+    expect(choice).toBeDisabled();
+    fireEvent.click(choice);
+    expect(screen.getByText('10')).toBeInTheDocument();
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '33');
+    fireEvent.click(screen.getByRole('button', { name: /continue/i }));
+    answerAndContinue(/16/);
+    fireEvent.click(screen.getByRole('button', { name: /12/ }));
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '100');
+    expect(screen.getByText('20')).toBeInTheDocument();
+  });
+
   it('completes the journey and displays the final score', () => {
     enterDemo();
 

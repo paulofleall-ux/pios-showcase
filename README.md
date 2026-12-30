@@ -11,7 +11,7 @@
 [![Status](https://img.shields.io/badge/status-active%20development-F97316)](#project-status)
 [![License](https://img.shields.io/badge/license-proprietary-red)](LICENSE)
 
-**A public, self-contained technical demonstration of a private educational product.**
+**[Play the live demo](https://paulofleall-ux.github.io/pios-showcase/) · [Engineering notes](https://paulofleall-ux.github.io/pios-showcase/#demo-details) · [Continuous integration](https://github.com/paulofleall-ux/pios-showcase/actions/workflows/ci.yml)**
 
 </div>
 
@@ -96,7 +96,7 @@ The repository currently includes visual product references in [`assets/screens`
 
 ## Live Demo
 
-A hosted demo is not currently published. Run the demo locally using the steps below.
+[Try the Stone Door on GitHub Pages](https://paulofleall-ux.github.io/pios-showcase/). Answer one question incorrectly and watch the progress bar advance while the score stays the same. The [interaction tests](src/App.test.tsx) cover that distinction and repeated taps.
 
 ## Getting Started
 
@@ -186,7 +186,7 @@ The experience runs with no account, backend, database or environment variables.
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md). Public-demo priorities include accessibility review, automated dependency auditing and an approved deployment path.
+See [ROADMAP.md](ROADMAP.md). Public-demo priorities include accessibility review and automated dependency auditing.
 
 ## AI-Assisted Development
 

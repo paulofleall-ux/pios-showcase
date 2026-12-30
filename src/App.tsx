@@ -4,6 +4,7 @@ import { demoChallenges } from './data/demoChallenges';
 import { calculateProgress, evaluateAnswer, type AnswerResult } from './domain/challenge';
 
 type Screen = 'welcome' | 'challenge' | 'complete';
+const repository = 'https://github.com/paulofleall-ux/pios-showcase';
 
 export function App() {
   const [screen, setScreen] = useState<Screen>('welcome');
@@ -14,8 +15,8 @@ export function App() {
 
   const challenge = demoChallenges[challengeIndex];
   const progress = useMemo(
-    () => calculateProgress(challengeIndex, demoChallenges.length),
-    [challengeIndex],
+    () => calculateProgress(challengeIndex + Number(Boolean(result)), demoChallenges.length),
+    [challengeIndex, result],
   );
 
   function startDemo() {
@@ -68,7 +69,8 @@ export function App() {
               <button className="primary-button" onClick={startDemo}>
                 Enter the demo <ArrowRight size={19} />
               </button>
-              <a className="text-link" href="#demo-details">How this demo works</a>
+              <a className="text-link" href="#demo-details">Engineering notes</a>
+              <a className="text-link" href={repository}>GitHub ↗</a>
             </div>
             <ul className="trust-list" aria-label="Demo characteristics">
               <li><Check size={16} /> No account required</li>
@@ -90,10 +92,15 @@ export function App() {
             </div>
           </section>
 
-          <section id="demo-details" className="demo-details">
-            <article><span>01</span><h2>Choose an answer</h2><p>Each question is validated local data with four possible answers.</p></article>
-            <article><span>02</span><h2>Receive feedback</h2><p>Immediate, accessible feedback explains whether the answer was correct.</p></article>
-            <article><span>03</span><h2>Unlock the door</h2><p>Complete the short sequence and see a deterministic demo score.</p></article>
+          <section id="demo-details" className="demo-details" aria-labelledby="engineering">
+            <div className="project-intro">
+              <p className="eyebrow">Paulo Fernando Leal · Brazil · Active development</p>
+              <h2 id="engineering">Engineering a learning adventure</h2>
+              <p>I’m building PIOS for children who are still learning to read. In the mobile app, they explore five islands and choose a daily mission with Pip. This React and TypeScript demo lets you try one math journey using fictional questions.</p>
+            </div>
+            <article><span>01 / DOMAIN</span><h2>What counts as progress?</h2><p>Try a wrong answer. The journey advances, but the score stays unchanged. A separate TypeScript module validates the choices and awards points.</p><a href={repository + '/blob/main/src/domain/challenge.ts'}>Read the scoring rules ↗</a></article>
+            <article><span>02 / AI-ASSISTED DEVELOPMENT</span><h2>Keeping small islands tappable</h2><p>While iterating with Codex in the terminal, I found that a large island could block nearby taps. In the mobile app, I separated its artwork from its touch target so smaller islands keep priority at the edges.</p><a href={repository + '/commits/main/'}>Explore the demo history ↗</a></article>
+            <article><span>03 / VERIFICATION</span><h2>Can a second tap score twice?</h2><p>Once a child answers, React locks the choices. Vitest checks that the score holds, feedback appears and a replay starts from zero.</p><a href={repository + '/blob/main/src/App.test.tsx'}>Inspect the interaction tests ↗</a></article>
           </section>
         </main>
       )}
@@ -104,7 +111,7 @@ export function App() {
             <button className="icon-button" onClick={() => setScreen('welcome')} aria-label="Leave demo"><X /></button>
             <div className="progress-block">
               <div className="progress-label"><span>Stone Door</span><span>{challengeIndex + 1} of {demoChallenges.length}</span></div>
-              <div className="progress-track" aria-label={`${progress}% complete`}><span style={{ width: `${progress}%` }} /></div>
+              <div className="progress-track" role="progressbar" aria-label="Questions answered" aria-valuenow={progress}><span style={{ width: `${progress}%` }} /></div>
             </div>
             <div className="score-pill"><Star size={16} /> {score}</div>
           </div>
